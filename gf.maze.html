@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maze for My Love</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #fff0f5;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #e91e63;
+    }
+
+    #maze {
+      display: grid;
+      grid-template-columns: repeat(7, 50px);
+      gap: 5px;
+      justify-content: center;
+      margin: 20px auto;
+    }
+
+    .cell {
+      width: 50px;
+      height: 50px;
+      background-color: white;
+      border: 2px solid #ff66b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+      transition: background 0.3s;
+    }
+
+    .wall { background-color: #ffc1e3; pointer-events: none; }
+    .start { background-color: #d4edda; }
+    .end { background-color: #fff3cd; }
+    .player { background-color: #add8e6; }
+
+    #controls {
+      margin-top: 20px;
+    }
+
+    .btn {
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      margin: 5px;
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Popup Styles */
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: #fff0f5;
+      border: 3px solid #ff69b4;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255,105,180,0.4);
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      max-height: 80vh;
+      z-index: 1000;
+      display: none;
+      text-align: left;
+      opacity: 0;
+      transition: all 0.5s ease;
+      overflow-y: auto;
+    }
+
+    .popup.show {
+      display: block;
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup h2 {
+      color: #e91e63;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .popup p {
+      font-size: 15px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      margin-bottom: 20px;
+    }
+
+    .ribbon {
+      width: 100%;
+      height: 15px;
+      background: linear-gradient(to right, #ff69b4, #ffb6c1);
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    .envelope {
+      width: 100px;
+      height: 60px;
+      background: #fff;
+      border: 2px solid #ff69b4;
+      margin: 10px auto 25px;
+      position: relative;
+      clip-path: polygon(0 0, 100% 0, 50% 50%, 0 0);
+    }
+
+    .popup img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 2px solid #ff69b4;
+      user-select: none;
+    }
+
+    .popup button {
+      display: block;
+      margin: 0 auto;
+      padding: 10px 20px;
+      background-color: #e91e63;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.3);
+      z-index: 999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>💕 Maze For My Baby Daidai Cute! 💕</h1>
+
+<div id="maze"></div>
+
+<div id="controls">
+  <div>
+    <button class="btn" onclick="move('up')">⬆️</button>
+  </div>
+  <div>
+    <button class="btn" onclick="move('left')">⬅️</button>
+    <button class="btn" onclick="move('down')">⬇️</button>
+    <button class="btn" onclick="move('right')">➡️</button>
+  </div>
+</div>
+
+<!-- Popup and Overlay -->
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+<div class="popup" id="popup">
+  <div class="ribbon"></div>
+  <div class="envelope"></div>
+  <h2>Happy 8th Monthsary, My Love 💌</h2>
+
+    <img src="test.jpg" alt="i love u baby!" />
+
+  <p>
+happy 8th, baby! look where we are right now — still holding each other close, still choosing each other, still loving with the same fire, or maybe even stronger than before. we've been through so much — andaming nagdaan, andaming nangyari, but we made it through. and it’s all because we never gave up.
+
+thank you for being my constant in a world that keeps changing. thank you for being patient with me even when i don’t deserve it. thank you for staying, even on the days when i couldn't love myself. thank you for loving me at my lowest, and for reminding me of my worth when i start to forget.
+
+ikaw lang talaga, baby. you’re my softest place to land, my calm in the chaos, my peace after a long day. you’re not just my person — you’re my home.
+
+kahit sobrang dami kong pagkukulang, kahit ang dami kong sablay, you still choose me. araw-araw. kahit pagod ka, kahit may pinagdadaanan ka, kahit ang bigat na, andiyan ka pa rin. and for that, baby, i will always be thankful.
+
+i know i’m not perfect — i never will be. pero araw-araw pinipili kong mas maging mabuting partner para sayo. araw-araw pinipili kong mahalin ka nang buo, nang totoo, nang walang alinlangan.
+
+kahit panay negative ang paligid mo minsan, kahit magulo, kahit nakakapagod — just know that you will always have me. i'll be the one to lift you up, to remind you of your strength, to hold your heart gently, especially when it feels too heavy to carry alone.
+
+i’m here, baby. always. through every storm, every breakdown, every silent moment, every laugh, every tear. i'll be with you through your darkest nights and brightest mornings.
+
+mahal na mahal kita — sobra pa sa sobra. you're the most beautiful thing that's ever happened to me. and i'm so lucky na ikaw ang baby ko.
+
+MWUAH! sobra sobra ang pagmamahal ko sayo. thank you for making my world better. thank you for making life lighter. thank you for being you.
+
+and this? this love? it’s forever.
+
+it’s still us, baby.
+to heaven and to the moon and stars,
+to infinity and beyond,
+to the ends of the universe,
+and to eternity itself.
+
+happy 8th monthsary, my love.
+here's to more late-night calls, more tight hugs, more silly moments, more growing up together, more healing, more life — with you, always with you.
+
+mahal na mahal kita, daidai cute ko. 💖
+  </p>
+  <button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+  const mazeLayout = [
+    'S', ' ', 'W', 'W', 'W', 'W', 'W',
+    'W', ' ', 'W', ' ', ' ', ' ', 'W',
+    'W', ' ', 'W', ' ', 'W', ' ', 'W',
+    'W', ' ', ' ', ' ', 'W', ' ', 'W',
+    'W', 'W', 'W', ' ', 'W', ' ', 'W',
+    'W', ' ', ' ', ' ', ' ', ' ', 'W',
+    'W', 'W', 'W', 'W', 'W', ' ', 'E',
+  ];
+
+  const mazeContainer = document.getElementById('maze');
+  let playerIndex = 0;
+
+  function createMaze() {
+    mazeContainer.innerHTML = '';
+    mazeLayout.forEach((cell, i) => {
+      const div = document.createElement('div');
+      div.classList.add('cell');
+      if (cell === 'W') div.classList.add('wall');
+      if (cell === 'S') {
+        div.classList.add('start');
+        playerIndex = i;
+        div.classList.add('player');
+      }
+      if (cell === 'E') div.classList.add('end');
+      mazeContainer.appendChild(div);
+    });
+  }
+
+  function move(direction) {
+    const cols = 7;
+    const rows = 7;
+    const cells = document.querySelectorAll('.cell');
+    let newIndex = playerIndex;
+
+    if (direction === 'up' && playerIndex >= cols) newIndex -= cols;
+    if (direction === 'down' && playerIndex < (cols * (rows - 1))) newIndex += cols;
+    if (direction === 'left' && playerIndex % cols > 0) newIndex -= 1;
+    if (direction === 'right' && playerIndex % cols < cols - 1) newIndex += 1;
+
+    if (mazeLayout[newIndex] !== 'W') {
+      cells[playerIndex].classList.remove('player');
+      playerIndex = newIndex;
+      cells[playerIndex].classList.add('player');
+
+      if (mazeLayout[playerIndex] === 'E') {
+        setTimeout(() => {
+          showPopup();
+        }, 300);
+      }
+    }
+  }
+
+  function showPopup() {
+    document.getElementById('popup').classList.add('show');
+    document.getElementById('overlay').style.display = 'block';
+  }
+
+  function closePopup() {
+    document.getElementById('popup').classList.remove('show');
+    document.getElementById('overlay').style.display = 'none';
+  }
+
+  createMaze();
+</script>
+
+</body>
+</html>
